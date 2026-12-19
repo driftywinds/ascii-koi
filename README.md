@@ -54,14 +54,16 @@ Any other browser: set your home page to **https://pursurer.github.io/ascii-koi/
 | `themes/light.html` | A page locked to one water |
 | `?title=One%20Page&tag=is%20all%20you%20need` | Your own words instead of the clock |
 | `?ui=0` | No controls: a wallpaper, a second screen, a stream background |
+| `?gpu=0` | The pond paints every cell itself, without the graphics card (the picture is the same) |
 
 ## How it works
 
 - **Koi.** Each fish is a chain of ten spine nodes trailing its head, with a travelling body wave. Every character cell is sampled against the nearest point on the spine (plus sub-samples for soft edges), classified as body, fin, eye or barbel, coloured by the fish's own markings (kohaku, sanke, tancho) and shaded by a light from the upper left: lit skin gets sparse glyphs, shadowed skin dense ones. Each koi casts a shadow on the pond floor and leaves a wake.
 - **Water.** Two drifting noise fields; where they meet, light gathers in a thin moving net of `· - ~`, and the scales glint `*` where it crosses a back.
 - **Deterministic.** For a recording the simulation steps forward in fixed 1/60 s steps, so the same events always give the same frame. The film above was rendered frame by frame from this exact engine with [huashu-motion](https://github.com/alchaincyf/huashu-motion); nothing in it is mocked up.
+- **Light on the machine.** The pond decides every cell in JavaScript, then hands the cells to the graphics card: one shader pass paints them all, with glyphs from an atlas the browser's own text drawing made, so the picture matches the cell-by-cell canvas version to within one step in 255. Left alone, the pond draws 30 frames a second instead of 60; a paw or a handful of food brings it back to full rate. Without WebGL 2 it paints the cells itself, as it always did.
 - **More koi elsewhere.** `createPond({ most })` raises the cap of fourteen for a host that wants a fuller shoal; Codex Koi uses 24.
-- **Small.** Vanilla JavaScript, no build step, no dependencies: `pond.js` (the engine) and `app.js` (the page) are about 1,200 lines together, plus two web fonts (37 KB).
+- **Small.** Vanilla JavaScript, no build step, no dependencies: `pond.js` (the engine) and `app.js` (the page) are about 1,500 lines together, plus two web fonts (37 KB).
 
 <!-- family:start -->
 ## The ASCII Koi family
